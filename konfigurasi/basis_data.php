@@ -2,7 +2,7 @@
 // Sesuaikan dengan MySQL di Laragon (bawaan: root tanpa kata sandi)
 const DB_HOST = 'localhost';
 const DB_USER = 'root';
-const DB_PASS = '';
+const DB_PASS = '23#juli#2007';
 const DB_NAME = 'rams';
 
 if (session_status() === PHP_SESSION_NONE) {

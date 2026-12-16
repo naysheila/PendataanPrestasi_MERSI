@@ -107,8 +107,8 @@ function validasi_pengajuan(array $in): array
     if ($d['tautan_bukti'] !== '' && !url_valid($d['tautan_bukti'])) {
         $g['tautan_bukti'] = 'Tautan sertifikat/bukti harus berupa URL yang diawali http:// atau https://.';
     }
-    if ($d['tautan_foto_mahasiswa'] !== '' && !url_valid($d['tautan_foto_mahasiswa'])) {
-        $g['tautan_foto_mahasiswa'] = 'Tautan foto mahasiswa harus berupa URL yang diawali http:// atau https://.';
+    if ($d['tautan_foto_mahasiswa'] === '' || !url_valid($d['tautan_foto_mahasiswa'])) {
+        $g['tautan_foto_mahasiswa'] = 'Tautan foto formal mahasiswa wajib diisi (berupa URL yang diawali http:// atau https://).';
     }
     if (mb_strlen($d['nama_dospem']) > 150) {
         $g['nama_dospem'] = 'Nama dosen pembimbing maksimal 150 karakter.';
@@ -120,7 +120,7 @@ function validasi_pengajuan(array $in): array
         $g['tautan_foto_dospem'] = 'Tautan foto dosen pembimbing harus berupa URL yang diawali http:// atau https://.';
     }
 
-    foreach (['lokasi', 'tautan_bukti', 'tautan_foto_mahasiswa', 'nama_dospem', 'nip_dospem', 'tautan_foto_dospem'] as $ops) {
+    foreach (['lokasi', 'tautan_bukti', 'nama_dospem', 'nip_dospem', 'tautan_foto_dospem'] as $ops) {
         $d[$ops] = $d[$ops] === '' ? null : $d[$ops];
     }
     return [$d, $g];

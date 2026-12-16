@@ -115,9 +115,9 @@ $nilai_lainnya = $data['subkategori_lainnya'] ?? ($is_lainnya && $sub_awal !== '
             </div>
 
             <div class="kolom lebar-penuh">
-                <label for="tautan_foto_mahasiswa">Tautan Foto Formal Mahasiswa Berjas <em>(opsional, untuk kebutuhan publikasi)</em></label>
+                <label for="tautan_foto_mahasiswa">Tautan Foto Formal Mahasiswa Berjas <span class="wajib">*</span></label>
                 <input type="url" id="tautan_foto_mahasiswa" name="tautan_foto_mahasiswa" maxlength="500" class="<?= $salah('tautan_foto_mahasiswa') ?>"
-                       placeholder="Contoh: https://drive.google.com/... (pastikan akses link publik)" value="<?= $nilai('tautan_foto_mahasiswa') ?>">
+                       placeholder="Contoh: https://drive.google.com/..." value="<?= $nilai('tautan_foto_mahasiswa') ?>" required>
                 <?= $pesan_galat('tautan_foto_mahasiswa') ?>
             </div>
 
@@ -151,6 +151,12 @@ $nilai_lainnya = $data['subkategori_lainnya'] ?? ($is_lainnya && $sub_awal !== '
                 <textarea id="deskripsi" name="deskripsi" rows="4" class="<?= $salah('deskripsi') ?>" required
                           placeholder="Jelaskan secara singkat mengenai prestasi, kegiatan, dan peran Anda di dalamnya."><?= $nilai('deskripsi') ?></textarea>
                 <?= $pesan_galat('deskripsi') ?>
+            </div>
+
+            <div class="kolom lebar-penuh">
+                <div class="alert alert-info" style="margin-bottom: 0; font-size: .9rem;">
+                    <i class="bi bi-info-circle-fill"></i> <strong>Catatan Tautan Google Drive:</strong> Pastikan seluruh tautan yang dilampirkan (sertifikat/bukti prestasi, foto formal mahasiswa berjas, dan foto dosen pembimbing) sudah diatur hak aksesnya menjadi <strong>Publik / Siapa saja yang memiliki link (<em>Anyone with the link</em>)</strong> agar dapat diperiksa dan diunduh oleh Tim Media.
+                </div>
             </div>
         </div>
 
