@@ -19,3 +19,6 @@ $st->bind_param('isssssssssssssss', $pengguna['id'], $d['kategori'], $d['subkate
     $d['deskripsi'], $d['tautan_bukti'], $d['tautan_foto_mahasiswa'], $d['nama_dospem'], $d['nip_dospem'],
     $d['tautan_foto_dospem']);
 $st->execute();
+
+pesan('sukses', 'Pengajuan berhasil dikirim dan menunggu pemeriksaan Tim Media.');
+alihkan('mahasiswa/detail_pengajuan.php?id=' . $db->insert_id);
