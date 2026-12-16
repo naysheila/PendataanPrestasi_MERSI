@@ -27,13 +27,9 @@ if (!boleh_diubah($db, $p)) {
 // Perbaikan pengajuan Tolak dikirim ulang menjadi Terkirim; riwayat keputusan tetap disimpan
 $st = $db->prepare("UPDATE pengajuan SET kategori = ?, subkategori = ?, judul = ?, nama_kegiatan = ?, penyelenggara = ?,
                     tanggal_kegiatan = ?, lokasi = ?, tingkat_kegiatan = ?, capaian = ?, deskripsi = ?, tautan_bukti = ?,
+                    tautan_foto_mahasiswa = ?, nama_dospem = ?, nip_dospem = ?, tautan_foto_dospem = ?,
                     status = 'terkirim' WHERE id_pengajuan = ?");
-$st->bind_param('sssssssssssi', $d['kategori'], $d['subkategori'], $d['judul'], $d['nama_kegiatan'], $d['penyelenggara'],
-    $d['tanggal_kegiatan'], $d['lokasi'], $d['tingkat_kegiatan'], $d['capaian'], $d['deskripsi'], $d['tautan_bukti'], $id);
+$st->bind_param('sssssssssssssssi', $d['kategori'], $d['subkategori'], $d['judul'], $d['nama_kegiatan'], $d['penyelenggara'],
+    $d['tanggal_kegiatan'], $d['lokasi'], $d['tingkat_kegiatan'], $d['capaian'], $d['deskripsi'], $d['tautan_bukti'],
+    $d['tautan_foto_mahasiswa'], $d['nama_dospem'], $d['nip_dospem'], $d['tautan_foto_dospem'], $id);
 $st->execute();
-$db->commit();
-
-pesan('sukses', $p['status'] === 'tolak'
-    ? 'Pengajuan berhasil diperbaiki dan dikirim ulang.'
-    : 'Perubahan pengajuan berhasil disimpan.');
-alihkan('mahasiswa/detail_pengajuan.php?id=' . $id);

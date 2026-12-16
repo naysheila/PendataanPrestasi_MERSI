@@ -27,21 +27,44 @@ document.querySelectorAll('[data-cocok]').forEach((ulang) => {
     asli.addEventListener('input', cek);
 });
 
-// Subkategori dinamis mengikuti kategori
+// Subkategori dinamis mengikuti kategori + opsi Lainnya
 const sub = document.querySelector('[data-subkategori]');
 if (sub) {
     const daftar = JSON.parse(sub.dataset.subkategori);
+    const wadahLain = document.getElementById('wadah-subkategori-lainnya');
+    const inputLain = document.getElementById('subkategori_lainnya');
+
+    const cekLainnya = () => {
+        if (!wadahLain || !inputLain) return;
+        const pilihLain = sub.value === 'Lainnya';
+        wadahLain.style.display = pilihLain ? '' : 'none';
+        inputLain.required = pilihLain;
+        if (!pilihLain) inputLain.value = '';
+    };
+
     const isi = () => {
         const kategori = document.querySelector('[data-kategori]:checked')?.value;
-        const terpilih = sub.value || sub.dataset.terpilih;
+        const opsiStandar = daftar[kategori] || [];
+        let terpilih = sub.value || sub.dataset.terpilih || '';
+
         sub.length = 1;
-        (daftar[kategori] || []).forEach((nama) => sub.add(new Option(nama, nama, false, nama === terpilih)));
+        opsiStandar.forEach((nama) => sub.add(new Option(nama, nama, false, nama === terpilih)));
+
+        // Jika nilai dari DB/form lama bukan opsi standar, otomatis pilih 'Lainnya'
+        const isCustom = terpilih !== '' && terpilih !== 'Lainnya' && !opsiStandar.includes(terpilih);
+        sub.add(new Option('Lainnya', 'Lainnya', false, terpilih === 'Lainnya' || isCustom));
+
+        if (isCustom && inputLain && !inputLain.value) {
+            inputLain.value = terpilih;
+        }
         sub.dataset.terpilih = '';
+        cekLainnya();
     };
+
     document.querySelectorAll('[data-kategori]').forEach((r) => r.addEventListener('change', isi));
+    sub.addEventListener('change', cekLainnya);
     isi();
 }
-
 // Validasi bawaan browser + pesan galat di bawah kolom
 document.querySelectorAll('form[data-validasi]').forEach((form) => {
     form.addEventListener('submit', (ev) => {

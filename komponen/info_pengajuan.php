@@ -15,8 +15,21 @@
         <dt>Lokasi</dt><dd><?= e($p['lokasi'] ?: '-') ?></dd>
         <dt>Tingkat</dt><dd><?= TINGKAT[$p['tingkat_kegiatan']] ?></dd>
         <dt>Capaian</dt><dd><?= e($p['capaian']) ?></dd>
-        <dt>Tautan bukti</dt>
+        <dt>Tautan sertifikat / bukti</dt>
         <dd><?= $p['tautan_bukti'] ? '<a href="' . e($p['tautan_bukti']) . '" target="_blank" rel="noopener noreferrer">' . e($p['tautan_bukti']) . '</a>' : '-' ?></dd>
+        <dt>Foto formal mahasiswa</dt>
+        <dd><?= !empty($p['tautan_foto_mahasiswa']) ? '<a href="' . e($p['tautan_foto_mahasiswa']) . '" target="_blank" rel="noopener noreferrer">' . e($p['tautan_foto_mahasiswa']) . '</a>' : '-' ?></dd>
+        <dt>Dosen pembimbing</dt>
+        <dd>
+            <?php if (!empty($p['nama_dospem'])): ?>
+                <?= e($p['nama_dospem']) ?>
+                <?= !empty($p['nip_dospem']) ? ' <span class="redup">(NIP/NIDN: ' . e($p['nip_dospem']) . ')</span>' : '' ?>
+            <?php else: ?>
+                -
+            <?php endif; ?>
+        </dd>
+        <dt>Foto dosen pembimbing</dt>
+        <dd><?= !empty($p['tautan_foto_dospem']) ? '<a href="' . e($p['tautan_foto_dospem']) . '" target="_blank" rel="noopener noreferrer">' . e($p['tautan_foto_dospem']) . '</a>' : '-' ?></dd>
         <dt>Diajukan</dt><dd><?= tgl($p['dibuat_pada'], true) ?></dd>
         <dt>Terakhir diubah</dt><dd><?= tgl($p['diubah_pada'], true) ?></dd>
         <dt class="lebar-penuh">Deskripsi</dt>

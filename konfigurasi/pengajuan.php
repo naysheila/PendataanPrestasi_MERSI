@@ -53,11 +53,13 @@ function publikasi_pengajuan(mysqli $db, int $id): array
 }
 
 // Mengembalikan [data bersih, daftar galat]
+// Mengembalikan [data bersih, daftar galat]
 function validasi_pengajuan(array $in): array
 {
     $d = [];
-    foreach (['judul', 'kategori', 'subkategori', 'nama_kegiatan', 'penyelenggara', 'tanggal_kegiatan',
-              'lokasi', 'tingkat_kegiatan', 'capaian', 'deskripsi', 'tautan_bukti'] as $k) {
+    foreach (['judul', 'kategori', 'subkategori', 'subkategori_lainnya', 'nama_kegiatan', 'penyelenggara',
+              'tanggal_kegiatan', 'lokasi', 'tingkat_kegiatan', 'capaian', 'deskripsi', 'tautan_bukti',
+              'tautan_foto_mahasiswa', 'nama_dospem', 'nip_dospem', 'tautan_foto_dospem'] as $k) {
         $d[$k] = trim((string) ($in[$k] ?? ''));
     }
     $g = [];
@@ -67,9 +69,17 @@ function validasi_pengajuan(array $in): array
     }
     if (!isset(KATEGORI[$d['kategori']])) {
         $g['kategori'] = 'Pilih kategori yang valid.';
+    } elseif ($d['subkategori'] === 'Lainnya') {
+        if ($d['subkategori_lainnya'] === '' || mb_strlen($d['subkategori_lainnya']) > 100) {
+            $g['subkategori_lainnya'] = 'Tuliskan subkategori lainnya (maksimal 100 karakter).';
+        } else {
+            // Simpan teks custom ke kolom subkategori
+            $d['subkategori'] = $d['subkategori_lainnya'];
+        }
     } elseif (!in_array($d['subkategori'], SUBKATEGORI[$d['kategori']], true)) {
         $g['subkategori'] = 'Subkategori tidak sesuai dengan kategori.';
     }
+
     if ($d['nama_kegiatan'] === '' || mb_strlen($d['nama_kegiatan']) > 255) {
         $g['nama_kegiatan'] = 'Nama kegiatan wajib diisi (maksimal 255 karakter).';
     }
@@ -95,10 +105,23 @@ function validasi_pengajuan(array $in): array
         $g['deskripsi'] = 'Deskripsi wajib diisi.';
     }
     if ($d['tautan_bukti'] !== '' && !url_valid($d['tautan_bukti'])) {
-        $g['tautan_bukti'] = 'Tautan bukti harus berupa URL yang diawali http:// atau https://.';
+        $g['tautan_bukti'] = 'Tautan sertifikat/bukti harus berupa URL yang diawali http:// atau https://.';
+    }
+    if ($d['tautan_foto_mahasiswa'] !== '' && !url_valid($d['tautan_foto_mahasiswa'])) {
+        $g['tautan_foto_mahasiswa'] = 'Tautan foto mahasiswa harus berupa URL yang diawali http:// atau https://.';
+    }
+    if (mb_strlen($d['nama_dospem']) > 150) {
+        $g['nama_dospem'] = 'Nama dosen pembimbing maksimal 150 karakter.';
+    }
+    if (mb_strlen($d['nip_dospem']) > 50) {
+        $g['nip_dospem'] = 'NIP/NIDN dosen pembimbing maksimal 50 karakter.';
+    }
+    if ($d['tautan_foto_dospem'] !== '' && !url_valid($d['tautan_foto_dospem'])) {
+        $g['tautan_foto_dospem'] = 'Tautan foto dosen pembimbing harus berupa URL yang diawali http:// atau https://.';
     }
 
-    $d['lokasi']       = $d['lokasi'] === '' ? null : $d['lokasi'];
-    $d['tautan_bukti'] = $d['tautan_bukti'] === '' ? null : $d['tautan_bukti'];
+    foreach (['lokasi', 'tautan_bukti', 'tautan_foto_mahasiswa', 'nama_dospem', 'nip_dospem', 'tautan_foto_dospem'] as $ops) {
+        $d[$ops] = $d[$ops] === '' ? null : $d[$ops];
+    }
     return [$d, $g];
 }

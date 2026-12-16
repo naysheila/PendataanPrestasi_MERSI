@@ -4,6 +4,12 @@ $nilai = fn($k) => e($data[$k] ?? '');
 $salah = fn($k) => isset($galat[$k]) ? ' salah' : '';
 $pesan_galat = fn($k) => isset($galat[$k]) ? '<p class="galat">' . e($galat[$k]) . '</p>' : '';
 $kategori_terpilih = $data['kategori'] ?? 'akademik';
+
+// Deteksi apakah nilai subkategori saat ini termasuk 'Lainnya' (custom)
+$sub_awal = $data['subkategori'] ?? '';
+$daftar_sub_kat = SUBKATEGORI[$kategori_terpilih] ?? [];
+$is_lainnya = ($sub_awal === 'Lainnya') || ($sub_awal !== '' && !in_array($sub_awal, $daftar_sub_kat, true));
+$nilai_lainnya = $data['subkategori_lainnya'] ?? ($is_lainnya && $sub_awal !== 'Lainnya' ? $sub_awal : '');
 ?>
 <section class="kartu kartu-form">
     <h2 class="judul-kartu"><i class="bi bi-trophy"></i> Form Pengajuan Prestasi</h2>
@@ -40,6 +46,14 @@ $kategori_terpilih = $data['kategori'] ?? 'akademik';
                     <option value="">Pilih subkategori</option>
                 </select>
                 <?= $pesan_galat('subkategori') ?>
+
+                <div id="wadah-subkategori-lainnya" style="margin-top: .65rem; <?= $is_lainnya ? '' : 'display: none;' ?>">
+                    <input type="text" id="subkategori_lainnya" name="subkategori_lainnya" maxlength="100"
+                           class="<?= $salah('subkategori_lainnya') ?>"
+                           placeholder="Tuliskan subkategori prestasi secara spesifik..."
+                           value="<?= e($nilai_lainnya) ?>" <?= $is_lainnya ? 'required' : '' ?>>
+                    <?= $pesan_galat('subkategori_lainnya') ?>
+                </div>
             </div>
 
             <div class="kolom">
@@ -94,10 +108,42 @@ $kategori_terpilih = $data['kategori'] ?? 'akademik';
             </div>
 
             <div class="kolom">
-                <label for="tautan_bukti">Tautan Bukti Prestasi/Rekognisi <em>(opsional)</em></label>
+                <label for="tautan_bukti">Tautan Sertifikat / Bukti Prestasi <em>(opsional)</em></label>
                 <input type="url" id="tautan_bukti" name="tautan_bukti" maxlength="500" class="<?= $salah('tautan_bukti') ?>"
-                       placeholder="Contoh: https://drive.google.com/..." value="<?= $nilai('tautan_bukti') ?>">
+                       placeholder="Contoh: https://drive.google.com/... (link sertifikat/SK)" value="<?= $nilai('tautan_bukti') ?>">
                 <?= $pesan_galat('tautan_bukti') ?>
+            </div>
+
+            <div class="kolom lebar-penuh">
+                <label for="tautan_foto_mahasiswa">Tautan Foto Formal Mahasiswa Berjas <em>(opsional, untuk kebutuhan publikasi)</em></label>
+                <input type="url" id="tautan_foto_mahasiswa" name="tautan_foto_mahasiswa" maxlength="500" class="<?= $salah('tautan_foto_mahasiswa') ?>"
+                       placeholder="Contoh: https://drive.google.com/... (pastikan akses link publik)" value="<?= $nilai('tautan_foto_mahasiswa') ?>">
+                <?= $pesan_galat('tautan_foto_mahasiswa') ?>
+            </div>
+
+            <div class="kolom lebar-penuh" style="margin-top: .5rem; padding-top: 1rem; border-top: 1px dashed #cbd5e1;">
+                <span class="label" style="font-weight: 600;"><i class="bi bi-person-badge"></i> Data Dosen Pembimbing <em>(Opsional — isi jika didampingi dosen pembimbing)</em></span>
+            </div>
+
+            <div class="kolom">
+                <label for="nama_dospem">Nama Dosen Pembimbing <em>(opsional)</em></label>
+                <input type="text" id="nama_dospem" name="nama_dospem" maxlength="150" class="<?= $salah('nama_dospem') ?>"
+                       placeholder="Contoh: Dr. Budi Santoso, S.Kom., M.Cs." value="<?= $nilai('nama_dospem') ?>">
+                <?= $pesan_galat('nama_dospem') ?>
+            </div>
+
+            <div class="kolom">
+                <label for="nip_dospem">NIP / NIDN Dosen Pembimbing <em>(opsional)</em></label>
+                <input type="text" id="nip_dospem" name="nip_dospem" maxlength="50" class="<?= $salah('nip_dospem') ?>"
+                       placeholder="Contoh: 198501012010121001" value="<?= $nilai('nip_dospem') ?>">
+                <?= $pesan_galat('nip_dospem') ?>
+            </div>
+
+            <div class="kolom lebar-penuh">
+                <label for="tautan_foto_dospem">Tautan Foto Dosen Pembimbing <em>(opsional)</em></label>
+                <input type="url" id="tautan_foto_dospem" name="tautan_foto_dospem" maxlength="500" class="<?= $salah('tautan_foto_dospem') ?>"
+                       placeholder="Contoh: https://drive.google.com/..." value="<?= $nilai('tautan_foto_dospem') ?>">
+                <?= $pesan_galat('tautan_foto_dospem') ?>
             </div>
 
             <div class="kolom lebar-penuh">
